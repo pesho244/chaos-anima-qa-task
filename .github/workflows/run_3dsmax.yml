@@ -1,0 +1,25 @@
+name: Run 3ds Max Python Script
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-3dsmax:
+    runs-on: windows-latest
+
+    steps:
+      # 1. Check out the repo
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # 2. Run the Python script in 3ds Max (assuming we have it installed on the same machine)
+      - name: Run 3ds Max Python script
+        shell: powershell
+        run: |
+          $maxPath = "C:\Program Files\Autodesk\3ds Max 2025\3dsmax.exe"
+          $scriptPath = "${{ github.workspace }}\script.py"
+          $logFile = "${{ github.workspace }}\script.log"
+          
+          & $maxPath -mi -silent -u PythonHost $scriptPath > $logFile 2>&1
